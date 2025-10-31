@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 
 // --- Profile & Data
@@ -161,25 +161,6 @@ function Button({
   return <button className={classes}>{children}</button>;
 }
 
-// --- Dark Mode Hook
-function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const stored = localStorage.getItem("theme") as "light" | "dark" | null;
-    if (stored) return stored;
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-    return prefersDark ? "dark" : "light";
-  });
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") root.classList.add("dark");
-    else root.classList.remove("dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-  return { theme, setTheme };
-}
-
 // --- Sections
 function Nav() {
   return (
@@ -217,7 +198,7 @@ function Nav() {
 function Hero() {
   return (
     <header id="hero" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900" />
       <Container className="py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-1 text-xs font-semibold text-zinc-700 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300">
@@ -333,7 +314,7 @@ function Experience() {
 function ProjectCard({ p }: { p: (typeof PROJECTS)[number] }) {
   return (
     <Card className="overflow-hidden p-0">
-      <div className="aspect-[16/9] w-full overflow-hidden">
+      <div className="aspect-video w-full overflow-hidden">
         <img
           src={p.image}
           alt={p.title}
